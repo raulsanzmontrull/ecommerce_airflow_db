@@ -127,7 +127,7 @@ main() {
 
         retry_count=$((retry_count + 1))
         log_info "Airflow is not ready yet. Attempt $retry_count of $MAX_RETRIES. Waiting ${RETRY_INTERVAL}s..."
-        sleep $RETRY_INTERVAL
+        sleep "$RETRY_INTERVAL"
     done
 
     log_error "Timeout: Airflow did not become healthy within ${MAX_RETRIES} attempts"

@@ -54,7 +54,9 @@ fi
 # Load environment variables from .env file
 # Lines starting with '#' are comments and are ignored
 log_info "Loading environment variables from $ENV_FILE"
-export $(grep -v '^#' "$SCRIPT_DIR/$ENV_FILE" | xargs)
+while IFS='=' read -r key value; do
+    [[ -n "$key" ]] && export "$key=$value"
+done < <(grep -v '^#' "$SCRIPT_DIR/$ENV_FILE")
 
 # Validate required environment variables
 required_vars=("POSTGRES_HOST_CONN" "POSTGRES_DB" "POSTGRES_USER" "POSTGRES_PASSWORD")
