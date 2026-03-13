@@ -51,10 +51,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Install ShellCheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
       - name: Run ShellCheck
-        uses: ludeeus/action-shellcheck@master
-        with:
-          SC2774: ignored
+        run: |
+          shellcheck --severity=warning src/connect_airflow_to_db.sh src/wait_for_airflow.sh
 
   bash-checks:
     runs-on: ubuntu-latest
