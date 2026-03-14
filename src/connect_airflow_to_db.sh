@@ -90,11 +90,11 @@ log_info "Configuring Airflow connection: $AIRFLOW_CONN_ID"
 
 # Remove existing connection if it exists (ignore errors if it doesn't)
 log_info "Removing existing connection (if any)..."
-docker exec -it "$AIRFLOW_CONTAINER_NAME" airflow connections delete "$AIRFLOW_CONN_ID" 2>/dev/null || true
+docker exec "$AIRFLOW_CONTAINER_NAME" airflow connections delete "$AIRFLOW_CONN_ID" 2>/dev/null || true
 
 # Add the new PostgreSQL connection to Airflow
 log_info "Creating new connection to PostgreSQL..."
-docker exec -it "$AIRFLOW_CONTAINER_NAME" airflow connections add "$AIRFLOW_CONN_ID" \
+docker exec "$AIRFLOW_CONTAINER_NAME" airflow connections add "$AIRFLOW_CONN_ID" \
     --conn-type 'postgres' \
     --conn-host "${POSTGRES_HOST_CONN}" \
     --conn-schema "${POSTGRES_DB}" \
